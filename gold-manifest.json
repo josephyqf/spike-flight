@@ -1,0 +1,7 @@
+{
+ "as_of": "spike",
+ "files": [
+  "fixtures/route_daily_profile/origin=SIN/destination=KUL/part-0.parquet",
+  "fixtures/route_daily_profile/origin=SIN/destination=PEK/part-0.parquet"
+ ]
+}

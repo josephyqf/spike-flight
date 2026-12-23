@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <style>body{--removed-body-scroll-bar-size:0px}</style>
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="0.26.1" hidden></marimo-version>
+    <marimo-user-config data-config="{&quot;display&quot;: {&quot;theme&quot;: &quot;light&quot;, &quot;code_editor_font_size&quot;: 14, &quot;cell_output&quot;: &quot;below&quot;, &quot;default_width&quot;: &quot;medium&quot;, &quot;dataframes&quot;: &quot;rich&quot;, &quot;default_table_page_size&quot;: 10, &quot;default_table_max_columns&quot;: 50, &quot;reference_highlighting&quot;: true, &quot;code_lens&quot;: true}, &quot;formatting&quot;: {&quot;line_length&quot;: 79, &quot;infer_types&quot;: &quot;off&quot;}, &quot;keymap&quot;: {&quot;preset&quot;: &quot;default&quot;, &quot;overrides&quot;: {}}, &quot;runtime&quot;: {&quot;auto_instantiate&quot;: false, &quot;auto_reload&quot;: &quot;off&quot;, &quot;reactive_tests&quot;: true, &quot;on_cell_change&quot;: &quot;autorun&quot;, &quot;watcher_on_save&quot;: &quot;lazy&quot;, &quot;output_max_bytes&quot;: 8000000, &quot;serve_cached_sessions_in_apps&quot;: false, &quot;std_stream_max_bytes&quot;: 1000000, &quot;pythonpath&quot;: [], &quot;default_sql_output&quot;: &quot;auto&quot;, &quot;default_auto_download&quot;: [], &quot;default_csv_encoding&quot;: &quot;utf-8&quot;, &quot;show_tracebacks&quot;: false, &quot;cache_cells&quot;: false, &quot;pin_modules&quot;: true}, &quot;save&quot;: {&quot;autosave&quot;: &quot;off&quot;, &quot;autosave_delay&quot;: 1000, &quot;format_on_save&quot;: false}, &quot;server&quot;: {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: null, &quot;proxy&quot;: null, &quot;base_url&quot;: &quot;&quot;, &quot;allow_origins&quot;: [], &quot;headless&quot;: false, &quot;watch&quot;: false, &quot;skew_protection&quot;: true, &quot;timeout&quot;: null, &quot;token_password&quot;: null, &quot;token_password_file&quot;: null, &quot;include_code&quot;: false, &quot;redirect_console_to_browser&quot;: false, &quot;skip_update_check&quot;: false, &quot;session_cookie_secure&quot;: false, &quot;session_cookie_partitioned&quot;: false, &quot;session_secret&quot;: null, &quot;browser&quot;: &quot;default&quot;, &quot;follow_symlink&quot;: false, &quot;disable_file_downloads&quot;: false}, &quot;package_management&quot;: {&quot;manager&quot;: &quot;uv&quot;}, &quot;language_servers&quot;: {&quot;pylsp&quot;: {&quot;enabled&quot;: false, &quot;enable_mypy&quot;: true, &quot;enable_ruff&quot;: true, &quot;enable_flake8&quot;: false, &quot;enable_pydocstyle&quot;: false, &quot;enable_pylint&quot;: false, &quot;enable_pyflakes&quot;: false}}, &quot;diagnostics&quot;: {&quot;sql_linter&quot;: true}, &quot;lint&quot;: {&quot;select&quot;: [], &quot;ignore&quot;: []}, &quot;experimental&quot;: {&quot;isolate_apps&quot;: false, &quot;debugger&quot;: false, &quot;line_timing&quot;: false, &quot;execution_type&quot;: &quot;relaxed&quot;}, &quot;snippets&quot;: {&quot;custom_paths&quot;: [], &quot;include_default_snippets&quot;: true}, &quot;datasources&quot;: {}, &quot;file_browser&quot;: null, &quot;sharing&quot;: null, &quot;venv&quot;: {&quot;path&quot;: null, &quot;writable&quot;: false}, &quot;cache&quot;: {&quot;verification&quot;: &quot;off&quot;, &quot;store&quot;: null, &quot;loader&quot;: &quot;lazy&quot;}, &quot;signing&quot;: {&quot;trusted_signers&quot;: {}, &quot;private_key_path&quot;: null}}" hidden></marimo-user-config>
+    <marimo-server-token data-token="unused" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>spike notebook</title>
+    <script type="module" crossorigin src="./assets/index-BS9OPV3Q.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-CaKr0epQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-D1vpmnA3.js">
+    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-9wvElW8N.js">
+    <link rel="modulepreload" crossorigin href="./assets/isArrayLikeObject-DH7ctiDt.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseSet-DAbS0RDv.js">
+    <link rel="modulepreload" crossorigin href="./assets/objects-rLPlQ3X_.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-COAsv3dY.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-lTuChwRC.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-1ZlO9MEQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/now-CtjbmM3c.js">
+    <link rel="modulepreload" crossorigin href="./assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cn-BKfX5HOQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEvent-9NY2PKGK.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-items-VvkswZPD.js">
+    <link rel="modulepreload" crossorigin href="./assets/urls-Bmkau2Zk.js">
+    <link rel="modulepreload" crossorigin href="./assets/uuid-BTvr7n5Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-CGU8CBNi.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-toast-B1oMBlNq.js">
+    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-DrOsZ82w.js">
+    <link rel="modulepreload" crossorigin href="./assets/check-DvDXCyTc.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-restore-focus-DoCpFgIj.js">
+    <link rel="modulepreload" crossorigin href="./assets/circle-B6rWE--X.js">
+    <link rel="modulepreload" crossorigin href="./assets/button-Cb9ETn9D.js">
+    <link rel="modulepreload" crossorigin href="./assets/once-Cr6lHalz.js">
+    <link rel="modulepreload" crossorigin href="./assets/numbers-DU2LW74J.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-3AN5uE3r.js">
+    <link rel="modulepreload" crossorigin href="./assets/select-DIXNMrX4.js">
+    <link rel="modulepreload" crossorigin href="./assets/toast-BDi22Oyo.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-BXqG7rap.js">
+    <link rel="modulepreload" crossorigin href="./assets/paths-Dy0H32lC.js">
+    <link rel="modulepreload" crossorigin href="./assets/database-zap-Doxb5Eic.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-Cl_n5y-X.js">
+    <link rel="modulepreload" crossorigin href="./assets/requests-DCYXw25u.js">
+    <link rel="modulepreload" crossorigin href="./assets/write-secret-modal-DbbX27NB.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-D7BpN5uv.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="./assets/purify.es-BXhPiKO5.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-B5n99Weg.js">
+    <link rel="modulepreload" crossorigin href="./assets/cjs-B2XXOp2p.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-4gTaBdHM.js">
+    <link rel="modulepreload" crossorigin href="./assets/marked.esm-Xy0JXi05.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-hs9TsZfv.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CR_81mKA.js">
+    <link rel="modulepreload" crossorigin href="./assets/capabilities-CVJpoLmI.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-nQN6MJFa.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Dj1uoOq1.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DQOZjU_1.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DKeU3t07.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BUO58MVG.js">
+    <link rel="modulepreload" crossorigin href="./assets/stex-DunGacnT.js">
+    <link rel="modulepreload" crossorigin href="./assets/lru-wBHae9DZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DeVsmLP8.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-SP3ZJH4Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/cells-DQqazDuD.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseFlatten-Fcj9_CzB.js">
+    <link rel="modulepreload" crossorigin href="./assets/_flatRest-BUIHfcAF.js">
+    <link rel="modulepreload" crossorigin href="./assets/hasIn-BaGBDzqj.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-DYGb7JVP.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-DnV5ei1o.js">
+    <link rel="modulepreload" crossorigin href="./assets/reload-safe-BEuG5oPF.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-DoSmp4Cr.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-sq6ZEctG.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-icon-DoMz3N7F.js">
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-B4d5ET6l.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-right-DhBKN7P7.js">
+    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-DxPuXOJ6.js">
+    <link rel="modulepreload" crossorigin href="./assets/lazy-mount-v0sYPRtT.js">
+    <link rel="modulepreload" crossorigin href="./assets/html-to-image-eqHUzR3C.js">
+    <link rel="modulepreload" crossorigin href="./assets/download-DMkMBIOL.js">
+    <link rel="modulepreload" crossorigin href="./assets/switch-K7d7X7IP.js">
+    <link rel="modulepreload" crossorigin href="./assets/tabs-DL05ehq-.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-C3OYYCDi.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-left-Bt4RwxPa.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-off-McXkW3zb.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-cw-BihnsYRY.js">
+    <link rel="modulepreload" crossorigin href="./assets/tree-actions-N9nyBr7D.js">
+    <link rel="modulepreload" crossorigin href="./assets/ellipsis-HzuwI-0E.js">
+    <link rel="modulepreload" crossorigin href="./assets/external-link-BiPpzChy.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-Bh6oTnly.js">
+    <link rel="modulepreload" crossorigin href="./assets/terminal-Bk8l_Y5Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/multi-map-Dyt-qqHB.js">
+    <link rel="modulepreload" crossorigin href="./assets/datasource-B48drssO.js">
+    <link rel="modulepreload" crossorigin href="./assets/useRunCells-BbzXLP10.js">
+    <link rel="modulepreload" crossorigin href="./assets/output-cell-ClpmVjE0.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderHTML-CgQN1oIy.js">
+    <link rel="modulepreload" crossorigin href="./assets/kbd-BY6yDCM9.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-entries-B8c__xW1.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-D4hrJkEE.js">
+    <link rel="modulepreload" crossorigin href="./assets/useInstallPackage-BHn_rPvU.js">
+    <link rel="modulepreload" crossorigin href="./assets/create-keyed-selector-hook-C2X-OjEi.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-NsGt2qCV.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarimoErrorOutput-BOOX-GG1.js">
+    <link rel="modulepreload" crossorigin href="./assets/spinner-mSpDhQjr.js">
+    <link rel="modulepreload" crossorigin href="./assets/en-US-RujG-7Y2.js">
+    <link rel="modulepreload" crossorigin href="./assets/isValid-DtFn3E_4.js">
+    <link rel="modulepreload" crossorigin href="./assets/dates-DeaDa7cr.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDateFormatter-QOV9Rbxo.js">
+    <link rel="modulepreload" crossorigin href="./assets/micromark-factory-space-DpF9uukC.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-7TTQLYRW-CMusWEwW.js">
+    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-Bo1mivJY.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-renderer-DV8igiCJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-rkCEl7-e.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-BzaOYApT.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-icons.esm-Bk00LeT5.js">
+    <link rel="modulepreload" crossorigin href="./assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="./assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="./assets/useIframeCapabilities-B98MuskG.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-banner-DcRIX3wr.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDeepCompareMemoize-Dzg7Lr5A.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-DfElfBpz.js">
+    <link rel="modulepreload" crossorigin href="./assets/formats-Up4h7KCc.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-BlqJUGTJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-resizable-panels.browser.esm-CBPhkuD1.js">
+    <link rel="modulepreload" crossorigin href="./assets/useStateForKey-C9MNFTF1.js">
+    <link rel="modulepreload" crossorigin href="./assets/JsonOutput-gZZMoNRT.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-headphone-Dw3n4EW9.js">
+    <link rel="modulepreload" crossorigin href="./assets/semaphore-DDThflM1.js">
+    <link rel="stylesheet" crossorigin href="./assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="./assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="./assets/JsonOutput-wjAPD6xX.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-rP4HkGp8.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    <!-- S6 probe: distinctive markers to verify survival through the WASM export -->
+<title>SPIKE-S6-MARKER Observatory Gate 0</title>
+<meta name="spike-marker" content="S6-HEAD-SURVIVED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%236366fa'/%3E%3C/svg%3E">
+
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "# marimo spike notebook \u2014 gate 0 browser proofs, hosted on GitHub Pages.\n# Proves in a real browser: S2 (fetch-to-FS + duckdb local reads), S5 (deep links),\n# S6 (head.html survives export), S7 (baked gold URL + query-param override).\n# THROWAWAY: synthetic fixtures, no real data, no auth gate (same-origin Pages).\n\nimport marimo\n\n__generated_with = \"0.26.1\"\napp = marimo.App(html_head_file=\"head.html\")\n\n\n@app.cell\ndef _():\n    import marimo as mo\n    import duckdb\n    import pyodide.http\n    import pathlib\n    import json\n\n    return duckdb, json, mo, pathlib, pyodide\n\n\n@app.cell\ndef _(mo):\n    # S5: read deep-link params in WASM. S7: baked URL as default, ?gold= overrides.\n    qp = mo.query_params()\n    baked_url = \"https://josephyqf.github.io/spike-flight\"  # S7 bake\n    override = qp.get(\"gold\")\n    gold_base = str(override) if override else baked_url\n    deep_link_seen = bool(override)\n    return deep_link_seen, gold_base\n\n\n@app.cell\nasync def _(duckdb, gold_base, json, pathlib, pyodide):\n    # S2 in-browser: fetch manifest + parquet into Pyodide's FS, duckdb reads locally.\n    result, error = None, None\n    try:\n        resp = await pyodide.http.pyfetch(f\"{gold_base}/gold-manifest.json\")\n        manifest = json.loads(await resp.string())\n        root = \"/home/pyodide/spike_gold\"\n        fetched = []\n        for f in manifest[\"files\"]:\n            fr = await pyodide.http.pyfetch(f\"{gold_base}/{f}\")\n            buf = await fr.arrayBuffer()\n            dest = root + f\n            pathlib.Path(dest).parent.mkdir(parents=True, exist_ok=True)\n            pathlib.Path(dest).write_bytes(bytes(buf.to_bytes()))\n            fetched.append(f)\n        con = duckdb.connect()\n        total = con.execute(\n            f\"SELECT count(*) FROM read_parquet('{root}/**/*.parquet', hive_partitioning=true)\"\n        ).fetchone()[0]\n        groups = con.execute(\n            f\"\"\"SELECT origin, destination, count(*)\n                FROM read_parquet('{root}/**/*.parquet', hive_partitioning=true)\n                GROUP BY 1, 2 ORDER BY 1, 2\"\"\"\n        ).fetchall()\n        result = {\n            \"files\": fetched,\n            \"total_rows\": total,\n            \"hive_groups\": groups,\n        }\n    except Exception as e:\n        error = f\"{type(e).__name__}: {e}\"\n    return error, result\n\n\n@app.cell\ndef _(deep_link_seen, error, gold_base, mo, result):\n    # Render \u2014 catch-and-render, no raise (memory #48); no if/else tail (memory #23).\n    if error is not None:\n        out = mo.callout(\n            mo.md(f\"**Spike failure** \u2014 the page could not load the fixture data.\\n\\n`{error}`\"),\n            kind=\"danger\",\n        )\n    elif result is None:\n        out = None\n    else:\n        rows = result[\"hive_groups\"]\n        table = \"| origin | destination | rows |\\n|---|---|---|\\n\" + \"\\n\".join(\n            f\"| {o} | {d} | {n} |\" for o, d, n in rows\n        )\n        out = mo.vstack(\n            [\n                mo.md(\n                    f\"### \u2705 Spike passed in-browser\\n\"\n                    f\"Fetched `{len(result['files'])}` parquet files into Pyodide's filesystem, \"\n                    f\"then duckdb read them locally with the seam's real glob shape \"\n                    f\"(`**`, hive partitioning).\\n\\n\"\n                    f\"**Total rows: {result['total_rows']}**\\n\\n\"\n                    f\"**S5 deep-link read:** query param `gold` seen: **{deep_link_seen}** \u00b7 \"\n                    f\"effective base: `{gold_base}`\\n\\n{table}\"\n                ),\n            ]\n        )\n    out\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">%23%20marimo%20spike%20notebook%20%E2%80%94%20gate%200%20browser%20proofs%2C%20hosted%20on%20GitHub%20Pages.%0A%23%20Proves%20in%20a%20real%20browser%3A%20S2%20(fetch-to-FS%20%2B%20duckdb%20local%20reads)%2C%20S5%20(deep%20links)%2C%0A%23%20S6%20(head.html%20survives%20export)%2C%20S7%20(baked%20gold%20URL%20%2B%20query-param%20override).%0A%23%20THROWAWAY%3A%20synthetic%20fixtures%2C%20no%20real%20data%2C%20no%20auth%20gate%20(same-origin%20Pages).%0A%0Aimport%20marimo%0A%0A__generated_with%20%3D%20%220.26.1%22%0Aapp%20%3D%20marimo.App(html_head_file%3D%22head.html%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20duckdb%0A%20%20%20%20import%20pyodide.http%0A%20%20%20%20import%20pathlib%0A%20%20%20%20import%20json%0A%0A%20%20%20%20return%20duckdb%2C%20json%2C%20mo%2C%20pathlib%2C%20pyodide%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20%23%20S5%3A%20read%20deep-link%20params%20in%20WASM.%20S7%3A%20baked%20URL%20as%20default%2C%20%3Fgold%3D%20overrides.%0A%20%20%20%20qp%20%3D%20mo.query_params()%0A%20%20%20%20baked_url%20%3D%20%22https%3A%2F%2Fjosephyqf.github.io%2Fspike-flight%22%20%20%23%20S7%20bake%0A%20%20%20%20override%20%3D%20qp.get(%22gold%22)%0A%20%20%20%20gold_base%20%3D%20str(override)%20if%20override%20else%20baked_url%0A%20%20%20%20deep_link_seen%20%3D%20bool(override)%0A%20%20%20%20return%20deep_link_seen%2C%20gold_base%0A%0A%0A%40app.cell%0Aasync%20def%20_(duckdb%2C%20gold_base%2C%20json%2C%20pathlib%2C%20pyodide)%3A%0A%20%20%20%20%23%20S2%20in-browser%3A%20fetch%20manifest%20%2B%20parquet%20into%20Pyodide's%20FS%2C%20duckdb%20reads%20locally.%0A%20%20%20%20result%2C%20error%20%3D%20None%2C%20None%0A%20%20%20%20try%3A%0A%20%20%20%20%20%20%20%20resp%20%3D%20await%20pyodide.http.pyfetch(f%22%7Bgold_base%7D%2Fgold-manifest.json%22)%0A%20%20%20%20%20%20%20%20manifest%20%3D%20json.loads(await%20resp.string())%0A%20%20%20%20%20%20%20%20root%20%3D%20%22%2Fhome%2Fpyodide%2Fspike_gold%22%0A%20%20%20%20%20%20%20%20fetched%20%3D%20%5B%5D%0A%20%20%20%20%20%20%20%20for%20f%20in%20manifest%5B%22files%22%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20fr%20%3D%20await%20pyodide.http.pyfetch(f%22%7Bgold_base%7D%2F%7Bf%7D%22)%0A%20%20%20%20%20%20%20%20%20%20%20%20buf%20%3D%20await%20fr.arrayBuffer()%0A%20%20%20%20%20%20%20%20%20%20%20%20dest%20%3D%20root%20%2B%20f%0A%20%20%20%20%20%20%20%20%20%20%20%20pathlib.Path(dest).parent.mkdir(parents%3DTrue%2C%20exist_ok%3DTrue)%0A%20%20%20%20%20%20%20%20%20%20%20%20pathlib.Path(dest).write_bytes(bytes(buf.to_bytes()))%0A%20%20%20%20%20%20%20%20%20%20%20%20fetched.append(f)%0A%20%20%20%20%20%20%20%20con%20%3D%20duckdb.connect()%0A%20%20%20%20%20%20%20%20total%20%3D%20con.execute(%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22SELECT%20count(*)%20FROM%20read_parquet('%7Broot%7D%2F**%2F*.parquet'%2C%20hive_partitioning%3Dtrue)%22%0A%20%20%20%20%20%20%20%20).fetchone()%5B0%5D%0A%20%20%20%20%20%20%20%20groups%20%3D%20con.execute(%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22%22%22SELECT%20origin%2C%20destination%2C%20count(*)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20FROM%20read_parquet('%7Broot%7D%2F**%2F*.parquet'%2C%20hive_partitioning%3Dtrue)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20GROUP%20BY%201%2C%202%20ORDER%20BY%201%2C%202%22%22%22%0A%20%20%20%20%20%20%20%20).fetchall()%0A%20%20%20%20%20%20%20%20result%20%3D%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22files%22%3A%20fetched%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22total_rows%22%3A%20total%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22hive_groups%22%3A%20groups%2C%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20except%20Exception%20as%20e%3A%0A%20%20%20%20%20%20%20%20error%20%3D%20f%22%7Btype(e).__name__%7D%3A%20%7Be%7D%22%0A%20%20%20%20return%20error%2C%20result%0A%0A%0A%40app.cell%0Adef%20_(deep_link_seen%2C%20error%2C%20gold_base%2C%20mo%2C%20result)%3A%0A%20%20%20%20%23%20Render%20%E2%80%94%20catch-and-render%2C%20no%20raise%20(memory%20%2348)%3B%20no%20if%2Felse%20tail%20(memory%20%2323).%0A%20%20%20%20if%20error%20is%20not%20None%3A%0A%20%20%20%20%20%20%20%20out%20%3D%20mo.callout(%0A%20%20%20%20%20%20%20%20%20%20%20%20mo.md(f%22**Spike%20failure**%20%E2%80%94%20the%20page%20could%20not%20load%20the%20fixture%20data.%5Cn%5Cn%60%7Berror%7D%60%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20kind%3D%22danger%22%2C%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20elif%20result%20is%20None%3A%0A%20%20%20%20%20%20%20%20out%20%3D%20None%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20rows%20%3D%20result%5B%22hive_groups%22%5D%0A%20%20%20%20%20%20%20%20table%20%3D%20%22%7C%20origin%20%7C%20destination%20%7C%20rows%20%7C%5Cn%7C---%7C---%7C---%7C%5Cn%22%20%2B%20%22%5Cn%22.join(%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22%7C%20%7Bo%7D%20%7C%20%7Bd%7D%20%7C%20%7Bn%7D%20%7C%22%20for%20o%2C%20d%2C%20n%20in%20rows%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20out%20%3D%20mo.vstack(%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%23%23%23%20%E2%9C%85%20Spike%20passed%20in-browser%5Cn%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22Fetched%20%60%7Blen(result%5B'files'%5D)%7D%60%20parquet%20files%20into%20Pyodide's%20filesystem%2C%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22then%20duckdb%20read%20them%20locally%20with%20the%20seam's%20real%20glob%20shape%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22(%60**%60%2C%20hive%20partitioning).%5Cn%5Cn%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22**Total%20rows%3A%20%7Bresult%5B'total_rows'%5D%7D**%5Cn%5Cn%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22**S5%20deep-link%20read%3A**%20query%20param%20%60gold%60%20seen%3A%20**%7Bdeep_link_seen%7D**%20%C2%B7%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22effective%20base%3A%20%60%7Bgold_base%7D%60%5Cn%5Cn%7Btable%7D%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20out%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.26.1",
+            "serverToken": "unused",
+            "config": {"cache": {"loader": "lazy", "store": null, "verification": "off"}, "datasources": {}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "experimental": {"debugger": false, "execution_type": "relaxed", "isolate_apps": false, "line_timing": false}, "file_browser": null, "formatting": {"infer_types": "off", "line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "lint": {"ignore": [], "select": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "cache_cells": false, "default_auto_download": [], "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "pin_modules": true, "pythonpath": [], "reactive_tests": true, "serve_cached_sessions_in_apps": false, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"allow_origins": [], "base_url": "", "browser": "default", "disable_file_downloads": false, "follow_symlink": false, "headless": false, "host": "127.0.0.1", "include_code": false, "port": null, "proxy": null, "redirect_console_to_browser": false, "session_cookie_partitioned": false, "session_cookie_secure": false, "session_secret": null, "skew_protection": true, "skip_update_check": false, "timeout": null, "token_password": null, "token_password_file": null, "watch": false}, "sharing": null, "signing": {"private_key_path": null, "trusted_signers": {}}, "snippets": {"custom_paths": [], "include_default_snippets": true}, "venv": {"path": null, "writable": false}},
+            "configOverrides": {},
+            "appConfig": {"html_head_file": "head.html", "sql_output": "auto", "width": "compact"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+            "pairConfig": {"command": "uvx marimo@latest", "hostEnabled": false, "templates": {"notebook": "Notebook: {notebook} (use --notebook for execution)\n", "prompt": "Pair with me on this running marimo notebook.\n\nURL: {url}\n{notebook}{session}\nRun `{command} pair --help` first.\nUse `{command}` for all marimo commands.{authentication}", "session": "Session: {session}\n", "token": "\n\nFor explicit server authentication, set `export MARIMO_TOKEN={token}` in the shell that runs marimo.", "token_file": "\n\nFor explicit server authentication, pass `--token-file {token_file}`."}}
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>
